@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Actividad de Sustantivos</title>
+
+<style>
+body {
+    font-family: Comic Sans MS, Arial;
+    background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+    margin: 0;
+}
+
+.contenedor {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #ff6600;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.pregunta {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+.inciso {
+    margin: 10px 0;
+}
+
+input {
+    display: block;
+    margin-top: 5px;
+    padding: 10px;
+    width: 90%;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    font-size: 16px;
+}
+
+.correcto { border: 2px solid green; }
+.incorrecto { border: 2px solid red; }
+
+button {
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+#resultado {
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>🌟 Actividad de Sustantivos 🌟</h1>
+<p><strong>👦👧 ¡Responde con atención!</strong></p>
+
+<form>
+
+<div class="pregunta">
+<p>1️⃣ Escribe 4 sustantivos individuales:</p>
+<div class="inciso">1. <input id="ind1"></div>
+<div class="inciso">2. <input id="ind2"></div>
+<div class="inciso">3. <input id="ind3"></div>
+<div class="inciso">4. <input id="ind4"></div>
+</div>
+
+<div class="pregunta">
+<p>2️⃣ Escribe 4 sustantivos colectivos:</p>
+<div class="inciso">1. <input id="col1"></div>
+<div class="inciso">2. <input id="col2"></div>
+<div class="inciso">3. <input id="col3"></div>
+<div class="inciso">4. <input id="col4"></div>
+</div>
+
+<div class="pregunta">
+<p>3️⃣ Convierte en sustantivos colectivos:</p>
+<div class="inciso">🐑 Oveja → <input id="p1"></div>
+<div class="inciso">🐟 Pez → <input id="p2"></div>
+<div class="inciso">🌳 Árbol → <input id="p3"></div>
+</div>
+
+<div class="pregunta">
+<p>4️⃣ Convierte en sustantivos individuales:</p>
+<div class="inciso">🐺 Manada → <input id="i1"></div>
+<div class="inciso">🐠 Cardumen → <input id="i2"></div>
+<div class="inciso">🌲 Bosque → <input id="i3"></div>
+</div>
+
+<div class="pregunta">
+<p>5️⃣ Completa:</p>
+<div class="inciso">Grupo de abejas 🐝 → <input id="p4"></div>
+<div class="inciso">Grupo de peces 🐟 → <input id="p5"></div>
+<div class="inciso">Grupo de lobos 🐺 → <input id="p6"></div>
+</div>
+
+<div class="pregunta">
+<p>6️⃣ Completa las oraciones:</p>
+<div class="inciso">El ______ ladra 🐶 <input id="o1"></div>
+<div class="inciso">La ______ vuela 🐦 <input id="o2"></div>
+<div class="inciso">El ______ corre 🏃 <input id="o3"></div>
+</div>
+
+<button type="button" onclick="calificar()">🎯 Enviar</button>
+<button type="button" id="btnReintentar" onclick="reiniciar()" style="display:none;">🔄 Reintentar</button>
+
+</form>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+const inputsIds = [
+"ind1","ind2","ind3","ind4",
+"col1","col2","col3","col4",
+"p1","p2","p3",
+"i1","i2","i3",
+"p4","p5","p6",
+"o1","o2","o3"
+];
+
+window.onload = function() {
+    if(localStorage.getItem("bloqueado")) {
+        inputsIds.forEach(id=>{
+            let input = document.getElementById(id);
+            input.value = localStorage.getItem(id) || "";
+            input.disabled = true;
+        });
+        document.getElementById("resultado").innerHTML = localStorage.getItem("resultado");
+        document.getElementById("btnReintentar").style.display = "inline-block";
+    }
+};
+
+function marcar(input, correcto) {
+    input.classList.remove("correcto", "incorrecto");
+    input.classList.add(correcto ? "correcto" : "incorrecto");
+}
+
+function limpiar(texto) {
+    return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function calificar() {
+
+    if(localStorage.getItem("bloqueado")) return;
+
+    let puntaje = 0;
+    let total = 0;
+
+    let individuales = ["perro","gato","niño","arbol","lobo","pez","persona","caballo"];
+    let colectivos = ["manada","rebano","cardumen","bosque","enjambre","equipo","familia"];
+
+    inputsIds.forEach(id=>{
+        let input = document.getElementById(id);
+        localStorage.setItem(id, input.value);
+    });
+
+    ["ind1","ind2","ind3","ind4"].forEach(id=>{
+        let input = document.getElementById(id);
+        total++;
+        if (individuales.includes(limpiar(input.value))) {puntaje++; marcar(input,true);}
+        else marcar(input,false);
+    });
+
+    ["col1","col2","col3","col4"].forEach(id=>{
+        let input = document.getElementById(id);
+        total++;
+        if (colectivos.includes(limpiar(input.value))) {puntaje++; marcar(input,true);}
+        else marcar(input,false);
+    });
+
+    total+=3;
+    if (limpiar(p1.value)==="rebano") {puntaje++; marcar(p1,true);} else marcar(p1,false);
+    if (limpiar(p2.value)==="cardumen") {puntaje++; marcar(p2,true);} else marcar(p2,false);
+    if (limpiar(p3.value)==="bosque") {puntaje++; marcar(p3,true);} else marcar(p3,false);
+
+    total+=3;
+    if (limpiar(i1.value)==="lobo") {puntaje++; marcar(i1,true);} else marcar(i1,false);
+    if (limpiar(i2.value)==="pez") {puntaje++; marcar(i2,true);} else marcar(i2,false);
+    if (limpiar(i3.value)==="arbol") {puntaje++; marcar(i3,true);} else marcar(i3,false);
+
+    total+=3;
+    if (limpiar(p4.value)==="enjambre") {puntaje++; marcar(p4,true);} else marcar(p4,false);
+    if (limpiar(p5.value)==="cardumen") {puntaje++; marcar(p5,true);} else marcar(p5,false);
+    if (limpiar(p6.value)==="manada") {puntaje++; marcar(p6,true);} else marcar(p6,false);
+
+    ["o1","o2","o3"].forEach(id=>{
+        let input = document.getElementById(id);
+        total++;
+        if (input.value.trim()!==""){puntaje++; marcar(input,true);}
+        else marcar(input,false);
+    });
+
+    let resultado = "🎉 Tu puntaje es: " + puntaje + " / " + total;
+    document.getElementById("resultado").innerHTML = resultado;
+
+    localStorage.setItem("resultado", resultado);
+    localStorage.setItem("bloqueado", true);
+
+    inputsIds.forEach(id=>{
+        document.getElementById(id).disabled = true;
+    });
+
+    document.getElementById("btnReintentar").style.display = "inline-block";
+}
+
+function reiniciar() {
+    localStorage.clear();
+
+    inputsIds.forEach(id=>{
+        let input = document.getElementById(id);
+        input.value = "";
+        input.disabled = false;
+        input.classList.remove("correcto","incorrecto");
+    });
+
+    document.getElementById("resultado").innerHTML = "";
+    document.getElementById("btnReintentar").style.display = "none";
+}
+</script>
+</body>
+</html>
